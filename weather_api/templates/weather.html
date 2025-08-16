@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🌤️ Weather App</h1>
+        <form method="get" action="/weather/">
+            <input type="text" name="city" placeholder="Enter city name..." required>
+            <button type="submit">Get Weather</button>
+        </form>
+
+        {% if weather.city %}
+        <div class="weather-info">
+            <h2>Weather in {{ weather.city }}</h2>
+            <p>Temperature: {{ weather.temperature }}°C</p>
+            <p>Feels like: {{ weather.feels_like }}°C</p>
+            <p>Description: {{ weather.description|title }}</p>
+            <p>Humidity: {{ weather.humidity }}%</p>
+            {% if weather.wind_speed %}
+                <p>Wind Speed: {{ weather.wind_speed }} m/s</p>
+            {% endif %}
+
+            {% if weather.pressure %}
+                <p>Pressure: {{ weather.pressure }} hPa</p>
+            {% endif %}
+
+            {% if weather.icon %}
+            <img src="http://openweathermap.org/img/wn/{{ weather.icon }}@2x.png" alt="Weather icon">
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error-message">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
